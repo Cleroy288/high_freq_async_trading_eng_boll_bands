@@ -1,0 +1,54 @@
+# High-Frequency Trading Engine Configuration
+# ============================================
+
+[websocket]
+url = "wss://stream.binance.com:9443"
+symbol = "btcusdt"
+enable_orderbook = true       # Enable order book reconstruction
+depth_frequency = "100ms"     # Depth update frequency (100ms or 1000ms)
+auto_reconnect = true
+max_reconnect_attempts = 5
+
+[logging]
+csv_enabled = true
+csv_path = "trades.csv"
+print_interval = 100
+log_level = "info"
+
+# Strategy Configurations
+# -----------------------
+# Each strategy runs independently with its own parameters and portfolio.
+# Compare performance by adjusting window_size and num_std_dev.
+
+[[strategies]]
+name = "conservative"
+initial_cash = 100000.0
+trade_size = 0.5
+window_size = 30        # Longer window = smoother bands
+num_std_dev = 2.5       # Wider bands = fewer signals
+enabled = true
+
+[[strategies]]
+name = "moderate"
+initial_cash = 100000.0
+trade_size = 1.0
+window_size = 20        # Standard Bollinger parameters
+num_std_dev = 2.0
+enabled = true
+
+[[strategies]]
+name = "aggressive"
+initial_cash = 100000.0
+trade_size = 2.0
+window_size = 10        # Shorter window = faster response
+num_std_dev = 1.5       # Tighter bands = more signals
+enabled = true
+
+# Add custom strategies by copying the template above
+# [[strategies]]
+# name = "custom"
+# initial_cash = 50000.0
+# trade_size = 0.25
+# window_size = 15
+# num_std_dev = 1.8
+# enabled = true
